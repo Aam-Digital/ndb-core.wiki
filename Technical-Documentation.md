@@ -1,3 +1,0 @@
-# Overview 
-
-# Technical Design Decisions 
