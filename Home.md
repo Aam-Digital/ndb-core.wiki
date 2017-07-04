@@ -1,1 +1,1 @@
-Welcome to the ndb-core wiki!
+This wiki serves as the place for all development related documentation. Please have a look at the [Architecture](https://github.com/NGO-DB/ndb-core/wiki/Architecture) to understand the structure of the system.
