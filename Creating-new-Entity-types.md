@@ -48,3 +48,30 @@ export class Child extends Entity {
   }
 }
 ```
+
+
+## Overriding data transformation
+Usually, the logic defined by the Entity base class should be sufficient to handle transformations (if any) between an entity's properties and the values saved in the database. If you have special requirements how things should be saved in the database, you can override the functions `load(dataObjectFromDatabase)` and `rawData()` however. Make sure to call the base class's implementation using `super.load(data)`/`super.rawData()`:
+
+```
+class AttendaneMonth extends Entity {
+  // ...
+  public load(data: any) {
+    if (data.month !== undefined) {
+      // make sure it is created as a Date object
+      data.month = new Date(data.month);
+    }
+    return super.load(data);
+  }
+
+  public rawData(): any {
+    const data = super.rawData();
+
+    delete data.month;
+    // save to the database it as a string "YYYY-mm"
+    data.month = this.month.getFullYear().toString() + '-' + (this.month.getMonth() + 1).toString();
+
+    return raw;
+  }
+}
+```
