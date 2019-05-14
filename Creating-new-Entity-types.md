@@ -12,6 +12,22 @@ The classes should never contain code for saving/deleting or other database rela
 To keep them easy to understand and extend the Entity (sub-)classes also shouldn't depend on other components or services - Entity classes are not by themselves part of the Angular system and do not have dependency injection!
 
 
+## The EntitySchema
+The EntitySchema object is defining which attributes of the class will be saved to the database. Attributes not explicitly defined in the Entity sub-type's schema are ignored when the an instance is saved.
+
+As an example look at the User class' schema definition:
+
+    class User extends Entity {
+      static schema = Entity.schema.extend({
+        'name': 'string',
+        'password': 'any',
+        'admin': 'boolean'
+      });`
+
+Only `user.name`, `user.password` and `user.admin` of an User class instance are save to the database. If you would define other attributes in the class for internal processing without adding them to this schema object, they would not be saved. Also, the data type of the fields are defined and the EntityModule ensures that they are saved and loaded into the correct format.
+
+For more Details see the page about the [EntitySchema System](https://github.com/NGO-DB/ndb-core/wiki/EntitySchema-System).
+
 
 ## Other components to be implemented for a new sub-type
 The following components are related to display an Entity sub-type and currently implemented for each new sub-type as Angular components:
@@ -30,16 +46,23 @@ import { Gender} from './Gender';
 
 export class Child extends Entity {
   ENTITY_TYPE = 'Child'; // required to preserve type names after minification of code
+  static schema = Entity.schema.extend({ // required to define what and how fields are saved to the database
+    'name': 'string',
+    'gender': 'string',
+    'dateOfBirth': 'date',
+    'currentStatus': 'any' // the datatype 'any' will keep the field unchanged (e.g. to write a complete object to the db)
+  });
 
   name: String;
   gender: Gender;
+  dateOfBirth: Date;
   currentStatus: {
     projectStatus: String;
     socialworker: String;
   };
 
   age(): number {
-     return 11;
+     // calculate from this.dateOfBirth
   }
 
   // Override this to define a human-readable, textual summary of the instance
