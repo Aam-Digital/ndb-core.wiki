@@ -1,12 +1,5 @@
-This wiki serves as the place for all development related documentation. 
+This wiki no longer serves as the place for development related documentation. **New place: [Github Pages](http://aam-digital.github.io/ndb-core/additional-documentation/getting-started.html)**
 
-* Have a look at the [Architecture](https://github.com/NGO-DB/ndb-core/wiki/Architecture) to understand the structure of the system.
-* Follow the [Contribution Guidelines](https://github.com/NGO-DB/ndb-core/wiki/Contribution-Guidelines) if you want to commit code.
-* Any Prerequisites that are necessary to run the application are listed [here](https://github.com/NGO-DB/ndb-core/wiki/Prerequisites)
-
-
-
-## Getting started
-1. Don't get overwhelmed by the mass of config files in the root directory. Jump directly to the subfolder [src/app/](https://github.com/NGO-DB/ndb-core/tree/master/src/app) where the actually relevant code is located. (If you are completely new to Angular, maybe make yourself familiar with the basic structure and approach first: [Angular - Getting started](https://angular.io/guide/quickstart))
-2. The project is structured into several Modules, each in its own folder under src/app/
-3. To extend upon the existing system, don't worry about the lower layer modules. Focus on understanding the top level modules adding user features like the `SchoolModule` and the `ChildrenModule`.
+If that page does no longer exist you can look at the documentation inside of the project (at 'doc/compodoc_sources') or generate the documentation manually (some images won't load then) inside of the project like this:
+* Install compodoc manually with npm i -save -dev @compodoc/compodoc
+* run compodoc manually (you should instead use the documentation provided online!) with npm run compodoc (this calls the script compodoc in the package.json).
